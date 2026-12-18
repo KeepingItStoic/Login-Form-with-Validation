@@ -7,11 +7,33 @@ console.log("JS: Loaded")
 	// TODO: Select the password input field
 	// TODO: Select the message display element
 	// Store each element in clearly named variables
+const loginForm = document.getElementById("login-form")
+const usernameInput = document.getElementById("username")
+const passwordInput = document.getElementById("password")
+const messageElement = document.getElementById("message")
+
 
 // STEP 2: Listen for Form Submissions
 	// TODO: Add an event listener to the form for the 'submit' event
 	// TODO: Create a callback function that handles the form submission
 	// TODO: Don't forget to use event.preventDefault() to stop the page from refreshing!
+loginForm.addEventListener("submit", function(evemnt) {
+	event.preventDefault();
+	// console.log("Button Clicked")
+	// Step 3 will go here
+	const username = usernameInput.value.trim();
+	const password = passwordInput.value.trim();
+	
+	// Check if either field is empty with a conditional statemment
+	if (username === "" || password === "") {
+		messageElement.textContent = "Please fill in both fields.";
+		messageElement.classList.add("error");
+		messageElement.classList.remove("success");
+	} else {
+	// Successful submission acknowledged with a success class
+		messageElement.classList.add("success")
+	}
+});
 	
 // STEP 3: Validate the Input Fields
 	// TODO: Inside your event listener callback:
